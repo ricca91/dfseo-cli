@@ -4,7 +4,7 @@
 
 ```bash
 # Auto-detects your terminal — outputs table for humans, JSON for pipes
-dfseo serp google "sovranità digitale" --location Italy
+dfseo serp google "best crm software" --location "United States"
 ```
 
 ## Installation
@@ -41,20 +41,23 @@ dfseo auth status
 dfseo serp google "email hosting provider"
 
 # With location and language
-dfseo serp google "email hosting" --location "Italy" --language "Italian"
+dfseo serp google "email hosting" --location "United States" --language "English"
 
 # Force JSON for scripting
 dfseo serp google "email hosting" --output json | jq '.organic_results[0].url'
 
 # CSV for Excel import
 dfseo serp google "email hosting" --output csv > results.csv
+
+# Autocomplete suggestions
+dfseo serp autocomplete "best crm"
 ```
 
 **Example output:**
 
 ```
 Query: email hosting provider
-Location: Italy | Language: Italian | Device: desktop
+Location: United States | Language: English | Device: desktop
 Results: 100 | Cost: $0.0020
 
 SERP Features: featured_snippet, people_also_ask
@@ -74,7 +77,7 @@ SERP Features: featured_snippet, people_also_ask
 ```bash
 # Get search volume and keyword difficulty
 dfseo keywords volume "email hosting" "smtp provider" "email server" \
-  --location "Italy"
+  --location "United States"
 
 # Find long-tail keyword suggestions
 dfseo keywords suggestions "email hosting" \
@@ -83,7 +86,19 @@ dfseo keywords suggestions "email hosting" \
   --limit 50
 
 # Bulk keyword difficulty (up to 1000 keywords)
-dfseo keywords difficulty --from-file keywords.txt --location "Italy"
+dfseo keywords difficulty --from-file keywords.txt --location "United States"
+
+# Find all keywords a domain ranks for
+dfseo keywords ranked-keywords "competitor.com" --limit 100
+
+# Historical search volume trends
+dfseo keywords historical-volume "email hosting"
+
+# Find keyword overlap between domains
+dfseo keywords domain-intersection "site1.com" "site2.com"
+
+# Get trending searches
+dfseo keywords top-searches
 ```
 
 ### Site Audit
@@ -115,10 +130,30 @@ dfseo backlinks referring-domains "example.com" --min-backlinks 5
 dfseo backlinks gap "your-site.com" "competitor1.com" "competitor2.com"
 ```
 
+### Content Analysis
+
+```bash
+# Search web content mentioning a keyword
+dfseo content search "email hosting"
+
+# Get aggregate content metrics
+dfseo content summary "email hosting"
+
+# Analyze sentiment of content
+dfseo content sentiment "email hosting"
+```
+
+### Domain Analytics
+
+```bash
+# Detect technologies used by a domain
+dfseo domain technologies "example.com"
+```
+
 ### Compare Search Engines
 
 ```bash
-dfseo serp compare "email hosting" --engines google,bing --location "Italy"
+dfseo serp compare "email hosting" --engines google,bing --location "United States"
 ```
 
 ### Available Locations & Languages
@@ -128,10 +163,10 @@ dfseo serp compare "email hosting" --engines google,bing --location "Italy"
 dfseo serp locations
 
 # Search for specific location
-dfseo serp locations --search "italy"
+dfseo serp locations --search "united states"
 
 # List languages
-dfseo serp languages --search "italian"
+dfseo serp languages --search "english"
 ```
 
 ## Output Formats
@@ -156,8 +191,8 @@ Set defaults to avoid repeating flags:
 
 ```bash
 # Set defaults
-dfseo config set location "Italy"
-dfseo config set language "Italian"
+dfseo config set location "United States"
+dfseo config set language "English"
 dfseo config set device desktop
 
 # Show current config
@@ -166,7 +201,7 @@ dfseo config show
 
 Now you can run:
 ```bash
-dfseo serp google "keyword"  # Uses Italy/Italian/desktop automatically
+dfseo serp google "keyword"  # Uses your configured defaults automatically
 ```
 
 ## Authentication Priority
@@ -190,12 +225,15 @@ Credentials are resolved in this order:
 
 ## API Coverage
 
-| API | Commands | Status |
-|-----|----------|--------|
-| **SERP** | google, bing, youtube, compare, locations, languages | ✅ |
-| **Keywords** | volume, suggestions, ideas, difficulty, search-intent, for-site, ads-volume, ads-suggestions | ✅ |
-| **On-Page** | crawl, summary, audit, pages, links, duplicates, redirects, non-indexable, resources, lighthouse, tasks | ✅ |
-| **Backlinks** | summary, list, anchors, referring-domains, gap, bulk | ✅ |
+| API | Commands | Count |
+|-----|----------|-------|
+| **SERP** | google, bing, youtube, compare, autocomplete, locations, languages | 7 |
+| **Keywords** | volume, suggestions, ideas, difficulty, search-intent, for-site, ads-volume, ads-suggestions, ranked-keywords, domain-rank, historical-rank, historical-volume, serp-competitors, competitors-domain, domain-intersection, relevant-pages, subdomains, top-searches, categories-for-domain, page-intersection | 20 |
+| **On-Page** | audit, instant, crawl, summary, pages, links, duplicates, redirects, non-indexable, resources, lighthouse, tasks, keyword-density, microdata, waterfall | 15 |
+| **Backlinks** | summary, list, anchors, referring-domains, history, competitors, gap, pages, bulk ranks, bulk backlinks, bulk spam-score, bulk referring-domains, bulk new-lost | 13 |
+| **Content** | search, summary, sentiment | 3 |
+| **Domain** | technologies | 1 |
+| **Utility** | auth setup, auth status, config set, config show, describe | 5 |
 
 ## For AI Agents
 
