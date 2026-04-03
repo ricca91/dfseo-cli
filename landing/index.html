@@ -179,10 +179,10 @@
     <div class="grid md:grid-cols-2 gap-5">
       <!-- SERP -->
       <div class="code-card bg-surface border border-white/7 rounded-xl p-6 transition-all fade-in code-block">
-        <button class="copy-btn" onclick="copyCode(this, 'dfseo serp google &quot;your keyword&quot; --location &quot;Italy&quot; --depth 100')">copy</button>
+        <button class="copy-btn" onclick="copyCode(this, 'dfseo serp google &quot;your keyword&quot; --location &quot;United States&quot; --depth 100')">copy</button>
         <p class="text-xs text-accent font-mono font-medium mb-2 uppercase tracking-widest">SERP Analysis</p>
         <pre class="text-sm"><span class="cmd-prompt">$ </span><span class="cmd-text">dfseo serp google "your keyword" \
-  --location "Italy" --depth 100</span></pre>
+  --location "United States" --depth 100</span></pre>
         <p class="text-muted text-sm mt-3">Google, Bing, YouTube. Any keyword, any location, real-time results. Includes featured snippets and People Also Ask.</p>
       </div>
 
@@ -491,14 +491,14 @@
     // ——— Terminal animation ———
     const sequences = [
       {
-        cmd: 'dfseo serp google "email hosting" --location Italy',
+        cmd: 'dfseo serp google "email hosting" --location "United States"',
         output: `{
   <span class="json-key">"keyword"</span>: <span class="json-str">"email hosting"</span>,
   <span class="json-key">"results_count"</span>: <span class="json-num">100</span>,
   <span class="json-key">"organic_results"</span>: [{
     <span class="json-key">"rank"</span>: <span class="json-num">1</span>,
-    <span class="json-key">"domain"</span>: <span class="json-str">"qboxmail.it"</span>,
-    <span class="json-key">"title"</span>: <span class="json-str">"Email Hosting Pro"</span>
+    <span class="json-key">"domain"</span>: <span class="json-str">"google.com"</span>,
+    <span class="json-key">"title"</span>: <span class="json-str">"Google Workspace"</span>
   }],
   <span class="json-key">"cost"</span>: <span class="json-num">0.002</span>
 }`
